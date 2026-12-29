@@ -1,0 +1,7 @@
+# Python only. The packages are installed with pip, see "Installation" in README.md.
+name: nfm424
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip

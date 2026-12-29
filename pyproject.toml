@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nfm424"
+version = "1.0.0"
+description = "Abstract-learning driven dopant selection for O3-type Na-Ni-Fe-Mn oxide cathodes"
+readme = "README.md"
+requires-python = ">=3.12"
+# Direct dependencies. requirements.txt pins the versions that produced the results.
+dependencies = [
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "pymatgen",
+    "scikit-learn",
+    "scipy",
+    "shap",
+    "xgboost",
+]
+
+[project.optional-dependencies]
+acquisition = ["requests==2.34.2"]
+dev = ["pytest==9.0.2", "ruff==0.15.9"]
+
+[project.scripts]
+nfm424 = "nfm424.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "D"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"

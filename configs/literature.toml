@@ -1,0 +1,26 @@
+# The extraction model identifies the archived material labels.
+[extraction]
+model = "claude-haiku-5-5"
+
+# Fixed tree depth for the single-alkali comparisons in Fig. S4.
+# The shared training and concentration settings are in model.toml.
+[learning]
+depth = 2
+sample_multipliers = [1, 2, 4]
+
+[graph]
+hops = 2
+seed = 20261021
+bootstrap = 2000
+rank_cutoffs = [7, 9]
+min_papers = 2
+ni_bins = [0.5, 0.8]
+# Retain Ca at the frequency tie in the flow diagram.
+elements = ["Al", "Mg", "Ti", "Zr", "Nb", "B", "W", "Cu", "Na", "Mo", "Fe", "F", "Ca"]
+
+[summary]
+first_year_bin = 2005
+percentiles = [5, 95]
+host_limits = { Li = 8, Na = 4 }
+dopant_limit = 10
+min_citations = 1

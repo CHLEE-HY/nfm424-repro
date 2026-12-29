@@ -1,0 +1,32 @@
+# Data and results are never part of the repository
+/data*/
+/out*/
+/examples/demo/data/
+/examples/demo/out/
+*.csv
+*.tsv
+*.json
+*.jsonl
+*.parquet
+*.pkl
+*.npy
+*.npz
+*.gz
+*.tgz
+*.zip
+*.cif
+*.xls*
+*.doc*
+*.ppt*
+*.pdf
+*.png
+*.jpg
+*.svg
+# Caches and local tool state
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.omc/
+.DS_Store

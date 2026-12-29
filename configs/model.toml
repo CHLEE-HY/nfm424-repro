@@ -1,0 +1,59 @@
+# Paper-grouped cross-validation. One random stream is shared across classifiers.
+seed = 20261021
+workers = 5
+outer_folds = 5
+inner_folds = 3
+repeats = 5
+learning_repeats = 30
+bootstrap = 1000
+ensemble_size = 30
+# The final fit uses the first seed above and seeds 1 through ensemble_size - 1.
+host_families = ["NCM", "NCA", "LCO", "LNO", "NM"]
+# Compositions selected for the experimental series and their nominal content in mol%.
+tested_elements = ["Ti", "Hf", "Zr", "Cu", "Zn", "Sn", "Ge", "Mg"]
+tested_mol_pct = [3, 5, 7]
+target = "NFM424"
+
+[grids]
+"Logistic regression" = [0.01, 0.1, 1.0, 10.0]
+"k-NN" = [10, 25, 50, 100]
+"SVM (RBF)" = [0.03, 0.1, 0.3, 1.0, 3.0]
+"Random forest" = [2, 5, 10, 20, 40, 80]
+"Extra trees" = [2, 5, 10, 20, 40, 80]
+"XGBoost" = [1, 2, 3, 4]
+
+# Fixed tree settings used alongside the tuning grids in Table S3.
+[trees]
+n_estimators = 300
+learning_rate = 0.05
+subsample = 0.8
+colsample_bytree = 0.8
+
+[search]
+radius_tolerance = 0.20
+exclude_cobalt = true
+threshold = 0.5
+grid_step = 0.01
+x_mol_pct = [1.0, 10.0]
+# Window for the experimental concentration comparison in Section 2.7, mol%.
+low_score_search = [4.0, 7.0]
+particles = 20
+iterations = 60
+# Global best PSO with Clerc and Kennedy constriction coefficients.
+inertia = 0.7298
+cognitive = 1.49618
+social = 1.49618
+velocity_fraction = 0.2
+
+# Ordered reference hosts for the transfer comparison. Fractions are per O2.
+[hosts]
+NM55 = "LiNi0.5Mn0.5O2"
+NFM424 = "NaNi0.4Fe0.2Mn0.4O2"
+NFM111 = "NaNi1/3Fe1/3Mn1/3O2"
+NCM111 = "LiNi1/3Co1/3Mn1/3O2"
+NCM622 = "LiNi0.6Co0.2Mn0.2O2"
+NCM811 = "LiNi0.8Co0.1Mn0.1O2"
+LiCoO2 = "LiCoO2"
+NCA = "LiNi0.8Co0.15Al0.05O2"
+NCM90 = "LiNi0.9Co0.05Mn0.05O2"
+LiNiO2 = "LiNiO2"
